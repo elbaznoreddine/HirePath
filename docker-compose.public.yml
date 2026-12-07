@@ -1,0 +1,56 @@
+services:
+  public-web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.public
+    environment:
+      HIREPATH_DOMAIN: ${HIREPATH_DOMAIN:?Set HIREPATH_DOMAIN to the public hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - tranceNet
+    restart: unless-stopped
+
+  frontend:
+    ports: !override
+      - "127.0.0.1:5173:5173"
+
+  nginx:
+    ports: !override
+      - "127.0.0.1:5174:443"
+
+  minio:
+    ports: !override
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9999:9999"
+
+  ms-gateway:
+    restart: unless-stopped
+    environment:
+      APP_ORIGIN: https://${HIREPATH_DOMAIN:?Set HIREPATH_DOMAIN to the public hostname}
+      GOOGLE_CALLBACK: https://${HIREPATH_DOMAIN:?Set HIREPATH_DOMAIN to the public hostname}/api/auth/google/callback
+
+  ms-auth:
+    restart: unless-stopped
+
+  ms-user:
+    restart: unless-stopped
+
+  ms-chat:
+    environment:
+      APP_ORIGIN: https://${HIREPATH_DOMAIN:?Set HIREPATH_DOMAIN to the public hostname}
+
+  ms-feed-posts:
+    environment:
+      MINIO_PUBLIC_URL: https://${HIREPATH_DOMAIN:?Set HIREPATH_DOMAIN to the public hostname}
+
+  db-feed-posts:
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

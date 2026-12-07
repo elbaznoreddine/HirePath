@@ -53,7 +53,10 @@ export class AuthController {
     try {
       const user = await firstValueFrom(this.client.send({ cmd: 'google-callback' }, req.user));
       const token = await this.jwtService.sign({ id: user.id, role: user.role });
-      return await res.redirect(`http://localhost:5173/gettoken?token=${token}`);
+      const appOrigin = process.env.APP_ORIGIN || 'http://localhost:5173';
+      const redirect = new URL('/gettoken', appOrigin);
+      redirect.searchParams.set('token', token);
+      return res.redirect(redirect.href);
     } catch (error) {
       throw new BadRequestException(error.message);
     }

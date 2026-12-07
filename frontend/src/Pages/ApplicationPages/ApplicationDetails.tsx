@@ -14,6 +14,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { getAuthProfileWithID } from "../../network/lib/auth";
 import ApplicationInterviewSection from "../../Sections/ApplicationSections/ApplicationInterviewSection";
 import { formatLabel } from "./CompanyApplicationPage";
+import { BACK_URL } from "../AuthPages/global";
 
 function ApplicationDetails() {
 
@@ -115,7 +116,7 @@ function ApplicationDetails() {
                     {
                         user?.image ? (
                             <img
-                            src={ `https://localhost:5174/public/` + user?.image}
+                            src={`${BACK_URL}/public/${user?.image}`}
                             className="w-16 h-16 rounded-full object-cover cursor-pointer"
                             onClick={()=> navigate(`/users/${user.id}/profile`)}
                             />

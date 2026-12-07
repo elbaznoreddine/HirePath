@@ -87,7 +87,7 @@ function CompanyFollowersPage() {
               <div className="flex items-center gap-3 min-w-0">
                 {p.image ? (
                   <img
-                    src={!p.image ? '../../../public/profile.jpeg' : `${BACK_URL}/public/${p.image}`}
+                    src={!p.image ? '/profile.jpeg' : `${BACK_URL}/public/${p.image}`}
                     className="h-12 w-12 rounded-full object-cover shrink-0"
                   />
                 ) : (

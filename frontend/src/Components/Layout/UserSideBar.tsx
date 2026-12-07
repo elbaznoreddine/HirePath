@@ -78,7 +78,7 @@ function Sidebar({ isOpen, setIsOpen }: { isOpen: boolean, setIsOpen: any }) {
 
       <div className="p-4 border-t border-global/15 bg-global/10 flex items-center gap-3 z-50 curosr-pointer">
         <img
-          src={!user.image ? '../public/profile.jpeg' : `${BACK_URL}/public/${user.image}`}
+          src={!user.image ? '/profile.jpeg' : `${BACK_URL}/public/${user.image}`}
           className="w-10 h-10 rounded-full object-cover border border-white cursor-pointer"
           onClick={()=> navigate(`/@me/profile`)}
         />

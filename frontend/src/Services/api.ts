@@ -1,9 +1,8 @@
 import axios from "axios";
-
-const BASE_URL = "https://localhost:5174";
+import { BACK_URL } from "../Pages/AuthPages/global";
 
 export const apiClient = axios.create({
-    baseURL: BASE_URL,
+    baseURL: BACK_URL,
     paramsSerializer: { indexes: null },
 });
 

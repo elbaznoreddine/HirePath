@@ -82,7 +82,7 @@ export default function Imageupload() {
 
 					<div className="relative size-20 shrink-0 overflow-hidden rounded-full">
 						<img
-							src={!user.image ? '../public/profile.jpeg' : `${BACK_URL}/public/${user.image}`}
+							src={!user.image ? '/profile.jpeg' : `${BACK_URL}/public/${user.image}`}
 							alt="Profile"
 							className="size-full object-cover"
 						/>

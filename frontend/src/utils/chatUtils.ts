@@ -1,4 +1,6 @@
 //@ts-nocheck
+import { BACK_URL } from "../Pages/AuthPages/global";
+
 export function formatTime(dateValue) {
     if (!dateValue) return "";
     const date = new Date(dateValue);
@@ -35,7 +37,7 @@ export function normalizeMessage(message) {
 export function resolveImageUrl(imagePath) {
     if (!imagePath) return null;
     if (imagePath.includes("http")) return imagePath;
-    return `https://localhost:5174/public/${imagePath}`;
+    return `${BACK_URL}/public/${imagePath}`;
 }
 
 export function getMessagePreview(message){

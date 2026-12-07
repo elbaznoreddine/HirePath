@@ -13,7 +13,6 @@ target/
 .sts4-cache
 
 .idea
-.env
 *.iws
 *.iml
 *.ipr
@@ -79,10 +78,31 @@ lerna-debug.log*
 !.vscode/extensions.json
 
 .env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
+.env.*
+!.env.example
+
+# Local credentials and private keys
+.aws/
+.ssh/
+*.pem
+*.key
+
+# Terraform local state, plans, and settings
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+*.tfplan
+*.tfplan.*
+tfplan
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
 
 .temp
 .tmp
